@@ -1,0 +1,27 @@
+/* ================================
+   Custom styles for Talks page
+   ================================ */
+
+.talks-page ul {
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.talks-page li {
+  margin: 0.3em 0;
+}
+
+.talks-page li::before {
+  content: "🎤 ";
+  font-size: 1em;
+}
+
+.talks-page h3 {
+  margin-top: 1.5em;
+  color: #333;
+}
+
+.talks-page em {
+  color: #555;
+}

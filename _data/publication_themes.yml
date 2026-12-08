@@ -1,0 +1,49 @@
+# Theme names match the Research page. A paper can belong to multiple themes.
+# Existing paper Markdown files are not changed. Their permalink is the key.
+# For new papers, an optional themes list in their front matter overrides this map.
+themes:
+  - id: human-social-communication
+    title: "Human Social Communication"
+  - id: socially-intelligent-robots
+    title: "Socially Intelligent Robots & AI"
+  - id: human-robot-collaboration
+    title: "Human–Robot Collaboration"
+  - id: human-centred-healthcare
+    title: "Human-Centred AI for Healthcare"
+
+assignments:
+  /publication/multimodal-cross-attention-robot-error-detection/:
+    - socially-intelligent-robots
+  /publication/moderate-human-assistance-human-swarm-collaboration/:
+    - socially-intelligent-robots
+    - human-robot-collaboration
+  /publication/warmth-competence-swarm-human-robot-teams/:
+    - socially-intelligent-robots
+    - human-robot-collaboration
+  /publication/human-perceptions-warmth-competence-swarm-robot-behavior/:
+    - socially-intelligent-robots
+    - human-robot-collaboration
+  /publication/cultural-facial-expressions-emotion-intensity/:
+    - human-social-communication
+  /publication/robot-self-recognition-facial-expression-learning/:
+    - socially-intelligent-robots
+  /publication/testing-explaining-exploring-models-facial-expressions/:
+    - human-social-communication
+  /publication/facial-expressions-eliciting-multiplexed-perceptions/:
+    - human-social-communication
+  /publication/building-culturally-valid-dynamic-facial-expressions/:
+    - human-social-communication
+    - socially-intelligent-robots
+  /publication/culturally-sensitive-facial-expressions-social-robots/:
+    - human-social-communication
+    - socially-intelligent-robots
+  /publication/distinct-facial-expressions-pain-pleasure/:
+    - human-social-communication
+    - human-centred-healthcare # Related foundational research, not a clinical study.
+  /publication/reverse-engineering-facial-expressions-robots/:
+    - human-social-communication
+    - socially-intelligent-robots
+  /publication/data-driven-cross-cultural-facial-expressions/:
+    - human-social-communication
+  /publication/space-by-time-manifold-representation/:
+    - human-social-communication

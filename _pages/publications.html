@@ -1,0 +1,126 @@
+---
+layout: archive
+title: "Publications"
+permalink: /publications/
+author_profile: true
+---
+
+<style>
+  .cc-publications [hidden] { display: none !important; }
+  .cc-publications .pub-filter-label { font-size: .88rem; font-weight: 600; margin: 0 0 .55rem; }
+  .cc-publications .pub-filter-buttons { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; }
+  .cc-publications .pub-theme-buttons { display: flex; flex-wrap: wrap; gap: .45rem; width: 100%; }
+  .cc-publications .pub-theme-buttons .pub-filter-button { padding-inline: .55rem; }
+  .cc-publications .pub-filter-button {
+    font: inherit; font-size: .78rem; line-height: 1.4; padding: .42rem .72rem;
+    background: transparent; color: inherit; border: 1px solid #a6b4bb; border-radius: 6px;
+    cursor: pointer; transition: background-color .15s, border-color .15s;
+  }
+  .cc-publications .pub-filter-button:hover { border-color: #376c83; background: rgba(55,108,131,.08); }
+  .cc-publications .pub-filter-button[aria-pressed="true"] { background: #376c83; border-color: #376c83; color: #fff; }
+  .cc-publications .pub-filter-button:focus-visible { outline: 2px solid #376c83; outline-offset: 3px; }
+  .cc-publications .pub-filter-status, .cc-publications .pub-filter-note { font-size: .78rem; margin: .7rem 0 0; }
+  .cc-publications .pub-filter-status { opacity: .8; }
+  .cc-publications .pub-filter-note { border-left: 3px solid #a6b4bb; padding-left: .65rem; }
+  .cc-publications .pub-year { font-size: 1.22rem; margin: 1.45rem 0 .9rem; padding-bottom: .35rem; border-bottom: 1px solid rgba(128,128,128,.3); }
+  .cc-publications .pub-content { min-width: 0; }
+  .cc-publications .pub-tags { display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
+  .cc-publications .pub-tag { margin-right: 0; }
+  @media (max-width: 700px) {
+    .cc-publications .pub-card { flex-direction: column; gap: .85rem; padding: 1rem; }
+    .cc-publications .pub-thumb { width: 100%; max-width: 350px; }
+    .cc-publications .pub-content { width: 100%; }
+  }
+</style>
+
+<div class="cc-publications" id="cc-publications">
+  <div class="pub-intro">
+    <p>The publications listed below showcase selected research outputs. For the full list, see my
+      <a href="https://scholar.google.com/citations?user=0S2ffSAAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar profile</a>.
+    </p>
+  </div>
+
+  <div class="pub-filter" hidden>
+    <p class="pub-filter-label" id="pub-filter-label">Filter by research theme</p>
+    <div class="pub-filter-buttons" role="group" aria-labelledby="pub-filter-label">
+      <button type="button" class="pub-filter-button" data-theme="all" aria-pressed="true">All publications</button>
+      <div class="pub-theme-buttons">
+        {% for theme in site.data.publication_themes.themes %}
+          <button type="button" class="pub-filter-button" data-theme="{{ theme.id | escape }}" aria-pressed="false">{{ theme.title | escape }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="pub-filter-status" role="status" aria-live="polite"></p>
+    <p class="pub-filter-note" hidden>Includes related foundational research. See the <a href="{{ site.baseurl }}/research/">Research page</a> for current healthcare projects.</p>
+  </div>
+
+  {% assign sorted_papers = site.publications | sort: 'date' | reverse %}
+  {% assign previous_year = '' %}
+  {% for post in sorted_papers %}
+    {% assign paper_year = post.date | date: '%Y' %}
+    {% if paper_year != previous_year %}
+      <h2 class="pub-year" data-publication-year="{{ paper_year }}">{{ paper_year }}</h2>
+      {% assign previous_year = paper_year %}
+    {% endif %}
+    {% assign paper_themes = post.themes %}
+    {% unless paper_themes %}
+      {% assign paper_themes = site.data.publication_themes.assignments[post.url] %}
+    {% endunless %}
+    <div class="pub-filter-item" data-year="{{ paper_year }}" data-themes="{{ paper_themes | join: ' ' | escape }}">
+      {% include archive-single.html %}
+    </div>
+  {% endfor %}
+  <p class="pub-filter-empty" hidden>No selected publications are listed under this theme yet.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('cc-publications');
+  if (!root) return;
+  var controls = root.querySelector('.pub-filter');
+  var buttons = Array.from(root.querySelectorAll('.pub-filter-button'));
+  var items = Array.from(root.querySelectorAll('.pub-filter-item'));
+  var headings = Array.from(root.querySelectorAll('.pub-year'));
+  var status = root.querySelector('.pub-filter-status');
+  var empty = root.querySelector('.pub-filter-empty');
+  var note = root.querySelector('.pub-filter-note');
+
+  function showTheme(theme, updateUrl) {
+    if (!buttons.some(function (button) { return button.dataset.theme === theme; })) theme = 'all';
+    var count = 0;
+    var visibleYears = new Set();
+    items.forEach(function (item) {
+      var themes = (item.dataset.themes || '').split(/\s+/);
+      var visible = theme === 'all' || themes.indexOf(theme) !== -1;
+      item.hidden = !visible;
+      if (visible) { count++; visibleYears.add(item.dataset.year); }
+    });
+    headings.forEach(function (heading) {
+      heading.hidden = !visibleYears.has(heading.dataset.publicationYear);
+    });
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.theme === theme));
+    });
+    status.textContent = 'Showing ' + count + ' of ' + items.length + ' selected publications · Newest first';
+    empty.hidden = count !== 0;
+    note.hidden = theme !== 'human-centred-healthcare';
+    if (updateUrl) {
+      try {
+        var url = new URL(window.location.href);
+        if (theme === 'all') url.searchParams.delete('theme');
+        else url.searchParams.set('theme', theme);
+        window.history.replaceState(null, '', url.href);
+      } catch (e) { /* Filtering works even if the URL cannot be changed. */ }
+    }
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () { showTheme(button.dataset.theme, true); });
+  });
+  var initialTheme = 'all';
+  try { initialTheme = new URL(window.location.href).searchParams.get('theme') || 'all'; } catch (e) {}
+  showTheme(initialTheme, false);
+  controls.hidden = false;
+})();
+</script>
